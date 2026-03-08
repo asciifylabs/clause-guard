@@ -92,11 +92,11 @@ Plans:
   2. Hovering over a highlighted clause shows an annotation tooltip explaining the concern
   3. Clicking an issue in the side panel scrolls the page to the corresponding highlighted clause
   4. Injected highlights and tooltips do not break the host page layout (Shadow DOM isolation)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 05-01: TBD
-- [ ] 05-02: TBD
+- [ ] 05-01-PLAN.md — TreeWalker text matching, mark element wrapping, Shadow DOM tooltip, and highlight CSS
+- [ ] 05-02-PLAN.md — Message protocol extension, background relay, and panel-to-page navigation wiring
 
 ### Phase 6: Cross-Browser, Fallbacks, and Polish
 **Goal**: Extension works on Firefox, provides fallback inference for non-WebGPU browsers, and caches results
@@ -126,5 +126,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Text Extraction Pipeline | 2/2 | Complete   | 2026-03-08 |
 | 3. LLM Engine and Analysis | 3/3 | Complete   | 2026-03-08 |
 | 4. Side Panel UI | 2/2 | Complete   | 2026-03-08 |
-| 5. Inline Highlighting | 0/? | Not started | - |
+| 5. Inline Highlighting | 0/2 | Not started | - |
 | 6. Cross-Browser, Fallbacks, and Polish | 0/? | Not started | - |
