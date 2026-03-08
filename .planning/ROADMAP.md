@@ -30,11 +30,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. User can click the toolbar button and the extension responds (opens side panel or popup)
   3. Service worker starts, manages offscreen document lifecycle, and routes messages between components
   4. Extension uses only the activeTab permission (no broad host permissions)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — WXT scaffold with entrypoints, message bus, offscreen lifecycle, and tests
+- [ ] 01-02-PLAN.md — Build validation and Chrome browser verification
 
 ### Phase 2: Text Extraction Pipeline
 **Goal**: Extension can detect ToS/Privacy Policy pages and extract clean, structured text ready for analysis
@@ -118,11 +118,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Extension Foundation | 0/? | Not started | - |
+| 1. Extension Foundation | 0/2 | Planning | - |
 | 2. Text Extraction Pipeline | 0/? | Not started | - |
 | 3. LLM Engine and Analysis | 0/? | Not started | - |
 | 4. Side Panel UI | 0/? | Not started | - |
