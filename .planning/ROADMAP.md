@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: LLM Engine and Analysis** - In-browser LLM inference with structured issue detection across all categories (completed 2026-03-08)
 - [x] **Phase 4: Side Panel UI** - React summary panel with letter grade and categorized issue display (completed 2026-03-08)
 - [ ] **Phase 5: Inline Highlighting** - Color-coded clause highlighting on the ToS page with panel navigation
-- [ ] **Phase 6: Cross-Browser, Fallbacks, and Polish** - Firefox support, WASM/cloud fallbacks, and result caching
+- [x] **Phase 6: Cross-Browser, Fallbacks, and Polish** - Firefox support, WASM/cloud fallbacks, and result caching (completed 2026-03-08)
 
 ## Phase Details
 
@@ -128,4 +128,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. LLM Engine and Analysis | 3/3 | Complete   | 2026-03-08 |
 | 4. Side Panel UI | 2/2 | Complete   | 2026-03-08 |
 | 5. Inline Highlighting | 1/2 | In Progress|  |
-| 6. Cross-Browser, Fallbacks, and Polish | 2/4 | In Progress|  |
+| 6. Cross-Browser, Fallbacks, and Polish | 4/4 | Complete   | 2026-03-08 |
