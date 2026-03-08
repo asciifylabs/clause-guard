@@ -17,9 +17,14 @@
     "@mlc-ai/web-llm": "^0.2.81",
     "@mozilla/readability": "^0.6.0",
     "@webext-core/messaging": "^1.4.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@wxt-dev/module-react": "^1.2.1",
     "jsdom": "^28.1.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0",
