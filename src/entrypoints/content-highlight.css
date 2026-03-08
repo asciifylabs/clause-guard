@@ -1,0 +1,53 @@
+/**
+ * Inline highlight styles for Clause Guard.
+ * Severity-based color coding with hover effects and flash animation.
+ * All selectors prefixed with cg- to avoid host page conflicts.
+ */
+
+mark.cg-highlight {
+  border-radius: 2px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+mark.cg-highlight:hover {
+  filter: brightness(0.9);
+}
+
+/* Severity colors */
+mark.cg-highlight[data-severity="critical"] {
+  background-color: rgba(239, 68, 68, 0.3);
+}
+
+mark.cg-highlight[data-severity="high"] {
+  background-color: rgba(249, 115, 22, 0.3);
+}
+
+mark.cg-highlight[data-severity="medium"] {
+  background-color: rgba(234, 179, 8, 0.25);
+}
+
+mark.cg-highlight[data-severity="low"] {
+  background-color: rgba(132, 204, 22, 0.2);
+}
+
+mark.cg-highlight[data-severity="info"] {
+  background-color: rgba(107, 114, 128, 0.15);
+}
+
+/* Flash animation for scroll-to-highlight */
+@keyframes cg-highlight-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 8px 4px rgba(59, 130, 246, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+mark.cg-highlight.cg-highlight-flash {
+  animation: cg-highlight-flash 1.5s ease-out;
+}
