@@ -18,10 +18,10 @@ export class WllamaBackend implements LlmBackend {
   async init(onProgress?: (pct: number, msg: string) => void): Promise<void> {
     const wllama = new Wllama({
       'single-thread/wllama.wasm': browser.runtime.getURL(
-        'wllama/single-thread/wllama.wasm'
+        'wasm/single-thread/wllama.wasm'
       ),
       'multi-thread/wllama.wasm': browser.runtime.getURL(
-        'wllama/multi-thread/wllama.wasm'
+        'wasm/multi-thread/wllama.wasm'
       ),
     });
 

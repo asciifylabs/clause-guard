@@ -91,7 +91,7 @@ function handleScrollToHighlight(issueIndex: number): void {
  * messages are sent tab-targeted from the background script.
  */
 export function setupHighlightListeners(): void {
-  chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
+  browser.runtime.onMessage.addListener((message: any, _sender: any, _sendResponse: any) => {
     if (message.type === 'cg:highlightResults') {
       handleHighlightResults(message.data.issues);
     }

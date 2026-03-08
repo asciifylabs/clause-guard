@@ -1,6 +1,7 @@
 import { defineExtensionMessaging } from '@webext-core/messaging';
 import type { DetectionNotification, ExtractedContent } from '@/types/extraction';
 import type { ChunkAnalysisResult, AnalysisResult, Issue } from '@/types/analysis';
+import type { BackendType } from '@/utils/llm-backend';
 
 /**
  * Protocol map defines all typed messages for inter-context communication.
@@ -33,6 +34,9 @@ interface ProtocolMap {
   // Phase 5: inline highlighting messages
   scrollToHighlight(data: { issueIndex: number }): void;
   highlightResults(data: { issues: Issue[] }): void;
+
+  // Phase 6: backend selection messages
+  getBackendType(data: void): BackendType;
 }
 
 export const { sendMessage, onMessage } =
