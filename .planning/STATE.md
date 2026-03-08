@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-08T09:07:39.584Z"
-last_activity: 2026-03-08 -- Completed plan 01-02 (Build validation and browser verification)
+status: executing
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-08T09:23:40.441Z"
+last_activity: 2026-03-08 -- Completed plan 02-01 (Types, detection, extraction, message protocol)
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 100
+  total_plans: 4
+  completed_plans: 3
+  percent: 75
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-08)
 
 **Core value:** Users can instantly see what's risky or unusual in any Terms of Service -- without their data ever leaving the browser by default.
-**Current focus:** Phase 1: Extension Foundation
+**Current focus:** Phase 2: Text Extraction Pipeline
 
 ## Current Position
 
-Phase: 1 of 6 (Extension Foundation) -- COMPLETE
-Plan: 2 of 2 in current phase
-Status: Phase Complete
-Last activity: 2026-03-08 -- Completed plan 01-02 (Build validation and browser verification)
+Phase: 2 of 6 (Text Extraction Pipeline)
+Plan: 1 of 2 in current phase
+Status: In Progress
+Last activity: 2026-03-08 -- Completed plan 02-01 (Types, detection, extraction, message protocol)
 
-Progress: [██████████] 100%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Progress: [██████████] 100%
 
 *Updated after each plan completion*
 | Phase 01 P02 | 1min | 2 tasks | 0 files |
+| Phase 02 P01 | 4min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -66,6 +67,8 @@ Recent decisions affecting current work:
 - [01-01]: Used vi.stubGlobal + vi.doMock for Chrome-specific API mocking in tests
 - [01-01]: defineBackground returns {main: fn} -- tests must call main() explicitly
 - [Phase 01]: No source changes needed for plan 02 -- plan 01-01 scaffold was correct and complete on first build
+- [02-01]: Used recursive content node walker for section splitting (Readability wraps output in nested divs)
+- [02-01]: Content signal detection defaults to pageType 'tos' when only body text matches
 
 ### Pending Todos
 
@@ -79,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T09:07:39.583Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-text-extraction-pipeline/02-CONTEXT.md
+Last session: 2026-03-08T09:23:40.440Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None

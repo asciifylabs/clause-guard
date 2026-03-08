@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Detection
 
-- [ ] **DET-01**: Extension auto-detects ToS/Privacy Policy pages and offers to analyze
+- [x] **DET-01**: Extension auto-detects ToS/Privacy Policy pages and offers to analyze
 - [x] **DET-02**: User can manually trigger analysis via toolbar button on any page
-- [ ] **DET-03**: Extension extracts readable text from varied HTML structures
+- [x] **DET-03**: Extension extracts readable text from varied HTML structures
 - [ ] **DET-04**: Extension handles multi-page/tabbed ToS documents
 
 ### LLM Engine
@@ -69,9 +69,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DET-01 | Phase 2 | Pending |
+| DET-01 | Phase 2 | Complete |
 | DET-02 | Phase 1 | Complete |
-| DET-03 | Phase 2 | Pending |
+| DET-03 | Phase 2 | Complete |
 | DET-04 | Phase 2 | Pending |
 | LLM-01 | Phase 3 | Pending |
 | LLM-02 | Phase 3 | Pending |
