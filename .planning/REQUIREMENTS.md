@@ -16,7 +16,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### LLM Engine
 
-- [ ] **LLM-01**: Extension runs in-browser LLM inference via WebLLM + Phi-3.5-mini
+- [x] **LLM-01**: Extension runs in-browser LLM inference via WebLLM + Phi-3.5-mini
 - [x] **LLM-02**: Extension chunks long documents into processable sections for analysis
 - [ ] **LLM-03**: Extension provides optional cloud API fallback for users without WebGPU
 - [ ] **LLM-04**: Extension provides WASM fallback (Wllama) for browsers without WebGPU
@@ -73,7 +73,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DET-02 | Phase 1 | Complete |
 | DET-03 | Phase 2 | Complete |
 | DET-04 | Phase 2 | Complete |
-| LLM-01 | Phase 3 | Pending |
+| LLM-01 | Phase 3 | Complete |
 | LLM-02 | Phase 3 | Complete |
 | LLM-03 | Phase 6 | Pending |
 | LLM-04 | Phase 6 | Pending |
