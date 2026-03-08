@@ -13,7 +13,7 @@ Clause Guard delivers a cross-browser extension that analyzes Terms of Service p
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Extension Foundation** - WXT scaffold with message bus, toolbar trigger, and Chrome target
-- [ ] **Phase 2: Text Extraction Pipeline** - Auto-detection of ToS pages and robust text extraction from varied HTML
+- [x] **Phase 2: Text Extraction Pipeline** - Auto-detection of ToS pages and robust text extraction from varied HTML (completed 2026-03-08)
 - [ ] **Phase 3: LLM Engine and Analysis** - In-browser LLM inference with structured issue detection across all categories
 - [ ] **Phase 4: Side Panel UI** - React summary panel with letter grade and categorized issue display
 - [ ] **Phase 5: Inline Highlighting** - Color-coded clause highlighting on the ToS page with panel navigation
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Extension Foundation | 2/2 | Complete | 2026-03-08 |
-| 2. Text Extraction Pipeline | 0/2 | Planning | - |
+| 2. Text Extraction Pipeline | 2/2 | Complete   | 2026-03-08 |
 | 3. LLM Engine and Analysis | 0/? | Not started | - |
 | 4. Side Panel UI | 0/? | Not started | - |
 | 5. Inline Highlighting | 0/? | Not started | - |

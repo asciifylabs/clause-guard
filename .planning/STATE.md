@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-08T09:23:40.441Z"
-last_activity: 2026-03-08 -- Completed plan 02-01 (Types, detection, extraction, message protocol)
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-08T09:29:12Z"
+last_activity: 2026-03-08 -- Completed plan 02-02 (Content wiring, background handlers, multi-page support)
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 75
+  completed_plans: 4
+  percent: 100
 ---
 
 # Project State
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 2 of 6 (Text Extraction Pipeline)
-Plan: 1 of 2 in current phase
-Status: In Progress
-Last activity: 2026-03-08 -- Completed plan 02-01 (Types, detection, extraction, message protocol)
+Plan: 2 of 2 in current phase
+Status: Phase Complete
+Last activity: 2026-03-08 -- Completed plan 02-02 (Content wiring, background handlers, multi-page support)
 
 Progress: [████████░░] 75%
 
@@ -52,6 +52,7 @@ Progress: [████████░░] 75%
 *Updated after each plan completion*
 | Phase 01 P02 | 1min | 2 tasks | 0 files |
 | Phase 02 P01 | 4min | 2 tasks | 7 files |
+| Phase 02 P02 | 4min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,9 @@ Recent decisions affecting current work:
 - [Phase 01]: No source changes needed for plan 02 -- plan 01-01 scaffold was correct and complete on first build
 - [02-01]: Used recursive content node walker for section splitting (Readability wraps output in nested divs)
 - [02-01]: Content signal detection defaults to pageType 'tos' when only body text matches
+- [02-02]: Exported runContentScript separately from defineContentScript for unit testability
+- [02-02]: Exported background handlers (handleTosDetected, handlePageContentExtracted) for testability and Phase 3 reuse
+- [02-02]: Used dummy document in integration tests to avoid esbuild/jsdom TextEncoder incompatibility
 
 ### Pending Todos
 
@@ -82,6 +86,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T09:23:40.440Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-08T09:29:12Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None
