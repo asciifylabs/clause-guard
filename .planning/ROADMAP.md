@@ -45,11 +45,11 @@ Plans:
   2. Extension extracts readable text from varied HTML structures using Readability, producing clean sections
   3. Extension handles multi-page or tabbed ToS documents by extracting text across sections
   4. Extracted text is passed to the service worker via the message bus and is ready for LLM consumption
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Types, detection heuristics, Readability extraction, and message protocol
+- [ ] 02-02-PLAN.md — Multi-page handling, content script wiring, and background handlers
 
 ### Phase 3: LLM Engine and Analysis
 **Goal**: Extension analyzes ToS text using a local LLM and produces structured, categorized issue results
@@ -122,8 +122,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Extension Foundation | 0/2 | Planning | - |
-| 2. Text Extraction Pipeline | 0/? | Not started | - |
+| 1. Extension Foundation | 2/2 | Complete | 2026-03-08 |
+| 2. Text Extraction Pipeline | 0/2 | Planning | - |
 | 3. LLM Engine and Analysis | 0/? | Not started | - |
 | 4. Side Panel UI | 0/? | Not started | - |
 | 5. Inline Highlighting | 0/? | Not started | - |
