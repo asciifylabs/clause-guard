@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-01-PLAN.md
-last_updated: "2026-03-08T10:37:28.863Z"
+stopped_at: Completed 05-02-PLAN.md
+last_updated: "2026-03-08T10:41:09.881Z"
 last_activity: 2026-03-08 -- Completed plan 04-01 (React setup and grading utility)
 progress:
   total_phases: 6
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 11
-  completed_plans: 10
+  completed_plans: 11
   percent: 89
 ---
 
@@ -59,6 +59,7 @@ Progress: [█████████░] 89%
 | Phase 04 P01 | 2min | 2 tasks | 6 files |
 | Phase 04 P02 | 2min | 2 tasks | 8 files |
 | Phase 05 P01 | 2min | 1 tasks | 4 files |
+| Phase 05 P02 | 2min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,8 @@ Recent decisions affecting current work:
 - [Phase 05]: TreeWalker with whitespace normalization for cross-node text matching
 - [Phase 05]: Shadow DOM tooltip isolation to avoid host page style conflicts
 - [Phase 05]: Reverse document order wrapping to preserve Range validity
+- [Phase 05-02]: Raw chrome messaging for tab-targeted messages instead of @webext-core/messaging
+- [Phase 05-02]: Global issueIndex via Map lookup in IssueList for correct scroll targeting across grouped categories
 
 ### Pending Todos
 
@@ -108,6 +111,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T10:37:28.862Z
-Stopped at: Completed 05-01-PLAN.md
+Last session: 2026-03-08T10:41:09.880Z
+Stopped at: Completed 05-02-PLAN.md
 Resume file: None
