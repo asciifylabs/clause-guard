@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-03-08T12:01:12.365Z"
-last_activity: 2026-03-08 -- Completed plan 06-01 (Foundation abstractions)
+stopped_at: Completed 06-03-PLAN.md
+last_updated: "2026-03-08T12:13:00.000Z"
+last_activity: 2026-03-08 -- Completed plan 06-03 (Pipeline integration)
 progress:
   total_phases: 6
   completed_phases: 5
   total_plans: 15
-  completed_plans: 13
-  percent: 87
+  completed_plans: 14
+  percent: 93
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-08)
 ## Current Position
 
 Phase: 6 of 6 (Cross-Browser Fallbacks and Polish)
-Plan: 3 of 4 in current phase
+Plan: 4 of 4 in current phase
 Status: In Progress
-Last activity: 2026-03-08 -- Completed plan 06-02 (LLM backend implementations)
+Last activity: 2026-03-08 -- Completed plan 06-03 (Pipeline integration)
 
-Progress: [████████░░] 87%
+Progress: [█████████░] 93%
 
 ## Performance Metrics
 
@@ -62,6 +62,7 @@ Progress: [████████░░] 87%
 | Phase 05 P02 | 2min | 2 tasks | 7 files |
 | Phase 06 P01 | 2min | 2 tasks | 6 files |
 | Phase 06 P02 | 3min | 2 tasks | 6 files |
+| Phase 06 P03 | 5min | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -106,6 +107,10 @@ Recent decisions affecting current work:
 - [Phase 06-02]: WebLlmBackend is thin messaging adapter -- no llm-engine import, delegates to offscreen
 - [Phase 06-02]: WllamaBackend retries JSON parsing once with assistant prefill before empty fallback
 - [Phase 06-02]: CloudApiBackend reads API key from browser.storage.local, defaults to OpenAI endpoint
+- [Phase 06-03]: ensureBackend singleton pattern with lazy init, capability detection, and user preference
+- [Phase 06-03]: Cache-first in analyzeTab -- check cache before backend init to avoid unnecessary model loading
+- [Phase 06-03]: browser.* API throughout with import.meta.env.FIREFOX guards for Chrome-exclusive APIs
+- [Phase 06-03]: WASM files in public/wasm/ with web_accessible_resources for extension context access
 
 ### Pending Todos
 
@@ -119,6 +124,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T12:05:22Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-03-08T12:13:00Z
+Stopped at: Completed 06-03-PLAN.md
 Resume file: None
