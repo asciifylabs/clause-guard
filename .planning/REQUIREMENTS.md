@@ -1,0 +1,99 @@
+# Requirements: Clause Guard
+
+**Defined:** 2026-03-08
+**Core Value:** Users can instantly see what's risky or unusual in any Terms of Service — without their data ever leaving the browser by default.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Detection
+
+- [ ] **DET-01**: Extension auto-detects ToS/Privacy Policy pages and offers to analyze
+- [ ] **DET-02**: User can manually trigger analysis via toolbar button on any page
+- [ ] **DET-03**: Extension extracts readable text from varied HTML structures
+- [ ] **DET-04**: Extension handles multi-page/tabbed ToS documents
+
+### LLM Engine
+
+- [ ] **LLM-01**: Extension runs in-browser LLM inference via WebLLM + Phi-3.5-mini
+- [ ] **LLM-02**: Extension chunks long documents into processable sections for analysis
+- [ ] **LLM-03**: Extension provides optional cloud API fallback for users without WebGPU
+- [ ] **LLM-04**: Extension provides WASM fallback (Wllama) for browsers without WebGPU
+
+### Issue Detection
+
+- [ ] **ISS-01**: Extension flags data collection risks (broad harvesting, third-party sharing, data selling)
+- [ ] **ISS-02**: Extension flags rights users give up (content licensing, IP transfers, liability waivers)
+- [ ] **ISS-03**: Extension flags unusual clauses (arbitration, class action waivers, auto-renewal traps)
+- [ ] **ISS-04**: Extension flags vague/ambiguous language interpretable against users
+
+### Results Display
+
+- [ ] **RES-01**: Extension shows side panel summary with categorized issues
+- [ ] **RES-02**: Extension displays A-F letter grade risk score
+- [ ] **RES-03**: Extension highlights problematic clauses inline on the actual page
+- [ ] **RES-04**: User can click panel item to navigate to highlighted clause on page
+
+### Platform
+
+- [ ] **PLT-01**: Extension works on Chrome and Chromium-based browsers
+- [ ] **PLT-02**: Extension works on Firefox
+- [ ] **PLT-03**: Extension caches analysis results to avoid re-analyzing same ToS
+
+## v2 Requirements
+
+### Customization
+
+- **CUST-01**: User can customize which issue categories to flag
+- **CUST-02**: Extension shows severity levels per individual clause
+
+### LLM Enhancements
+
+- **LLME-01**: Extension shows model download progress indicator
+- **LLME-02**: Extension supports Chrome Prompt API (Gemini Nano) as lightweight option
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Mobile browser support | Desktop-first; mobile extension APIs are limited |
+| ToS change monitoring | High complexity, not core to analysis value |
+| Legal advice or recommendations | Liability risk; informational highlighting only |
+| Crowd-sourced ratings | Requires backend infrastructure, different product |
+| PDF ToS extraction | Edge case; HTML ToS pages cover vast majority |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| DET-01 | — | Pending |
+| DET-02 | — | Pending |
+| DET-03 | — | Pending |
+| DET-04 | — | Pending |
+| LLM-01 | — | Pending |
+| LLM-02 | — | Pending |
+| LLM-03 | — | Pending |
+| LLM-04 | — | Pending |
+| ISS-01 | — | Pending |
+| ISS-02 | — | Pending |
+| ISS-03 | — | Pending |
+| ISS-04 | — | Pending |
+| RES-01 | — | Pending |
+| RES-02 | — | Pending |
+| RES-03 | — | Pending |
+| RES-04 | — | Pending |
+| PLT-01 | — | Pending |
+| PLT-02 | — | Pending |
+| PLT-03 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 19 total
+- Mapped to phases: 0
+- Unmapped: 19 ⚠️
+
+---
+*Requirements defined: 2026-03-08*
+*Last updated: 2026-03-08 after initial definition*
