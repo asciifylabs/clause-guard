@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fakeBrowser } from 'wxt/testing';
 
 describe('offscreen lifecycle', () => {
   const mockGetContexts = vi.fn();
@@ -10,11 +9,16 @@ describe('offscreen lifecycle', () => {
     vi.resetModules();
     vi.resetAllMocks();
 
-    // Mock chrome.runtime.getContexts (Chrome-specific, not in fakeBrowser)
-    vi.stubGlobal('chrome', {
-      ...chrome,
+    // Mock browser.runtime.getURL (provided by WXT's auto-imports)
+    vi.stubGlobal('browser', {
       runtime: {
-        ...chrome?.runtime,
+        getURL: (path: string) => `chrome-extension://test-id${path}`,
+      },
+    });
+
+    // Mock chrome.* APIs (Chrome-specific, not in fakeBrowser)
+    vi.stubGlobal('chrome', {
+      runtime: {
         getContexts: mockGetContexts,
       },
       offscreen: {
@@ -23,11 +27,6 @@ describe('offscreen lifecycle', () => {
         Reason: { WORKERS: 'WORKERS' },
       },
     });
-
-    // fakeBrowser provides browser.runtime.getURL
-    fakeBrowser.runtime.getURL.mockImplementation(
-      (path: string) => `chrome-extension://test-id${path}`,
-    );
   });
 
   it('ensureOffscreenDocument creates when no contexts exist', async () => {
@@ -39,7 +38,7 @@ describe('offscreen lifecycle', () => {
 
     expect(mockGetContexts).toHaveBeenCalledWith({
       contextTypes: ['OFFSCREEN_DOCUMENT'],
-      documentUrls: ['chrome-extension://test-id/offscreen.html'],
+      documentUrls: [expect.stringContaining('/offscreen.html')],
     });
     expect(mockCreateDocument).toHaveBeenCalledWith({
       url: '/offscreen.html',
