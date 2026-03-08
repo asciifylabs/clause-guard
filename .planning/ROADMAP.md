@@ -77,11 +77,11 @@ Plans:
   2. Issues are grouped by category (data collection, rights/IP, unusual clauses, vague language) with clear labels
   3. Panel shows analysis progress stages while the LLM is running (extracting text, loading model, analyzing, complete)
   4. Panel persists across tab navigation within the same analysis session
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — React setup, grading utility with TDD, and side panel mount point
+- [ ] 04-02-PLAN.md — React component tree, message wiring, and visual verification
 
 ### Phase 5: Inline Highlighting
 **Goal**: User can see problematic clauses highlighted directly on the ToS page and navigate between panel and page
@@ -125,6 +125,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Extension Foundation | 2/2 | Complete | 2026-03-08 |
 | 2. Text Extraction Pipeline | 2/2 | Complete   | 2026-03-08 |
 | 3. LLM Engine and Analysis | 3/3 | Complete   | 2026-03-08 |
-| 4. Side Panel UI | 0/? | Not started | - |
+| 4. Side Panel UI | 0/2 | Not started | - |
 | 5. Inline Highlighting | 0/? | Not started | - |
 | 6. Cross-Browser, Fallbacks, and Polish | 0/? | Not started | - |
