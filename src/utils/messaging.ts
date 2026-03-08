@@ -28,6 +28,7 @@ interface ProtocolMap {
     chunksTotal: number;
   }): void;
   analysisComplete(data: { tabId: number; result: AnalysisResult }): void;
+  getAnalysisResult(data: { tabId: number }): AnalysisResult | null;
 }
 
 export const { sendMessage, onMessage } =

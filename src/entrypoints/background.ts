@@ -1,9 +1,18 @@
-import { onMessage } from '@/utils/messaging';
+import { onMessage, sendMessage } from '@/utils/messaging';
 import { ensureOffscreenDocument } from '@/utils/offscreen';
 import type { DetectionNotification, ExtractedContent } from '@/types/extraction';
+import type { AnalysisResult } from '@/types/analysis';
+import { chunkSections } from '@/utils/chunker';
+import { aggregateChunkResults } from '@/utils/aggregator';
 
 /** Tab-keyed store for extracted content, consumed by Phase 3 analysis. */
 const extractedContentByTab = new Map<number, ExtractedContent>();
+
+/** Tab-keyed store for analysis results, consumed by Phase 4 side panel. */
+const analysisResultsByTab = new Map<number, AnalysisResult>();
+
+/** Model ID used for metadata tracking. */
+const MODEL_ID = 'Phi-3.5-mini-instruct-q4f16_1-MLC';
 
 /**
  * Handle tosDetected message: set badge on the specific tab.
@@ -41,6 +50,86 @@ export function getExtractedContentByTab(tabId: number): ExtractedContent | unde
   return extractedContentByTab.get(tabId);
 }
 
+/**
+ * Orchestrate the full analysis pipeline for a tab:
+ * chunk sections -> send to offscreen -> aggregate results.
+ */
+export async function analyzeTab(tabId: number): Promise<AnalysisResult> {
+  const content = extractedContentByTab.get(tabId);
+  if (!content) {
+    throw new Error(`No extracted content found for tab ${tabId}`);
+  }
+
+  // Ensure offscreen document is alive
+  await ensureOffscreenDocument();
+
+  // Ensure model is loaded in offscreen
+  await sendMessage('initModel', undefined);
+
+  // Chunk the extracted sections
+  const chunks = chunkSections(content.sections);
+
+  // Send initial progress
+  try {
+    sendMessage('analysisProgress', {
+      phase: 'analyzing',
+      chunksComplete: 0,
+      chunksTotal: chunks.length,
+    });
+  } catch {
+    // No listener may exist yet
+  }
+
+  // Analyze each chunk via offscreen document
+  const chunkResults = [];
+  for (const chunk of chunks) {
+    const result = await sendMessage('analyzeChunk', {
+      chunkText: chunk.text,
+      chunkIndex: chunk.index,
+      totalChunks: chunks.length,
+    });
+    chunkResults.push(result);
+
+    // Send progress update
+    try {
+      sendMessage('analysisProgress', {
+        phase: 'analyzing',
+        chunksComplete: chunk.index + 1,
+        chunksTotal: chunks.length,
+      });
+    } catch {
+      // No listener may exist yet
+    }
+  }
+
+  // Aggregate results
+  const result = aggregateChunkResults(chunkResults, {
+    documentTitle: content.title,
+    sourceUrl: content.sourceUrl,
+    modelId: MODEL_ID,
+  });
+
+  // Store result for side panel consumption
+  analysisResultsByTab.set(tabId, result);
+
+  // Broadcast completion
+  try {
+    sendMessage('analysisComplete', { tabId, result });
+  } catch {
+    // Side panel may not be listening yet
+  }
+
+  return result;
+}
+
+/**
+ * Retrieve stored analysis result for a tab.
+ * Exported for Phase 4 side panel consumption.
+ */
+export function getAnalysisResult(tabId: number): AnalysisResult | undefined {
+  return analysisResultsByTab.get(tabId);
+}
+
 export default defineBackground(() => {
   // Enable side panel toggle on toolbar click
   chrome.sidePanel
@@ -66,5 +155,10 @@ export default defineBackground(() => {
   // Handle extracted content -- store for Phase 3 analysis
   onMessage('pageContentExtracted', ({ data, sender }) => {
     handlePageContentExtracted(data, sender.tab?.id);
+  });
+
+  // Handle analysis result queries from side panel
+  onMessage('getAnalysisResult', ({ data }) => {
+    return getAnalysisResult(data.tabId) ?? null;
   });
 });
