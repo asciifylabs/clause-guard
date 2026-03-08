@@ -1,10 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Use vi.hoisted for mock variables referenced in vi.mock factories
-const { mockSendMessage, mockOnMessage, mockEnsureOffscreen } = vi.hoisted(() => ({
+const { mockSendMessage, mockOnMessage, mockEnsureOffscreen, mockGetCachedResult, mockSetCachedResult, mockHashContent, mockCreateBackend, mockDetectCapabilities, mockRecommendBackend } = vi.hoisted(() => ({
   mockSendMessage: vi.fn(),
   mockOnMessage: vi.fn(),
   mockEnsureOffscreen: vi.fn().mockResolvedValue(undefined),
+  mockGetCachedResult: vi.fn().mockResolvedValue(null),
+  mockSetCachedResult: vi.fn().mockResolvedValue(undefined),
+  mockHashContent: vi.fn().mockReturnValue('abc123'),
+  mockCreateBackend: vi.fn(),
+  mockDetectCapabilities: vi.fn().mockResolvedValue({ hasWebGpu: false, detectedAt: Date.now() }),
+  mockRecommendBackend: vi.fn().mockReturnValue('wllama'),
 }));
 
 vi.mock('@/utils/messaging', () => ({
@@ -15,6 +21,21 @@ vi.mock('@/utils/messaging', () => ({
 vi.mock('@/utils/offscreen', () => ({
   ensureOffscreenDocument: mockEnsureOffscreen,
   teardownOffscreenDocument: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock('@/utils/cache', () => ({
+  getCachedResult: mockGetCachedResult,
+  setCachedResult: mockSetCachedResult,
+  hashContent: mockHashContent,
+}));
+
+vi.mock('@/utils/llm-backend', () => ({
+  createBackend: mockCreateBackend,
+}));
+
+vi.mock('@/utils/capability-detector', () => ({
+  detectCapabilities: mockDetectCapabilities,
+  recommendBackend: mockRecommendBackend,
 }));
 
 import type { ChunkAnalysisResult } from '@/types/analysis';
@@ -67,15 +88,43 @@ describe('background analysis orchestration', () => {
       teardownOffscreenDocument: vi.fn().mockResolvedValue(undefined),
     }));
 
-    // Mock browser.runtime
+    vi.doMock('@/utils/cache', () => ({
+      getCachedResult: mockGetCachedResult,
+      setCachedResult: mockSetCachedResult,
+      hashContent: mockHashContent,
+    }));
+
+    vi.doMock('@/utils/llm-backend', () => ({
+      createBackend: mockCreateBackend,
+    }));
+
+    vi.doMock('@/utils/capability-detector', () => ({
+      detectCapabilities: mockDetectCapabilities,
+      recommendBackend: mockRecommendBackend,
+    }));
+
+    // Mock browser.runtime + storage + action + tabs
     vi.stubGlobal('browser', {
       runtime: {
         getURL: (path: string) => `chrome-extension://test-id${path}`,
         onInstalled: { addListener: vi.fn() },
       },
+      storage: {
+        local: {
+          get: vi.fn().mockResolvedValue({}),
+        },
+      },
+      action: {
+        setBadgeText: vi.fn().mockResolvedValue(undefined),
+        setBadgeBackgroundColor: vi.fn().mockResolvedValue(undefined),
+      },
+      tabs: {
+        query: vi.fn().mockResolvedValue([{ id: 42 }]),
+        sendMessage: vi.fn().mockResolvedValue(undefined),
+      },
     });
 
-    // Mock chrome.* APIs
+    // Mock chrome.* APIs (for sidePanel which is Chrome-only)
     vi.stubGlobal('chrome', {
       sidePanel: {
         setPanelBehavior: vi.fn().mockResolvedValue(undefined),
@@ -94,19 +143,23 @@ describe('background analysis orchestration', () => {
       },
       tabs: {
         query: vi.fn().mockResolvedValue([{ id: 42 }]),
+        sendMessage: vi.fn().mockResolvedValue(undefined),
       },
     });
 
-    // Mock sendMessage to return appropriate values per message type
-    mockSendMessage.mockImplementation((type: string, data: unknown) => {
-      if (type === 'initModel') return Promise.resolve({ ready: true });
-      if (type === 'analyzeChunk') {
-        const d = data as { chunkIndex: number };
-        return Promise.resolve(makeMockChunkResult(d.chunkIndex));
-      }
-      // Progress and complete messages are fire-and-forget
-      return Promise.resolve(undefined);
-    });
+    // Mock backend with init and analyzeChunk
+    const mockBackend = {
+      name: 'wllama',
+      init: vi.fn().mockResolvedValue(undefined),
+      analyzeChunk: vi.fn().mockImplementation((text: string) => {
+        return Promise.resolve(makeMockChunkResult(0));
+      }),
+      dispose: vi.fn().mockResolvedValue(undefined),
+    };
+    mockCreateBackend.mockResolvedValue(mockBackend);
+
+    // Cache returns null (no cached result) by default
+    mockGetCachedResult.mockResolvedValue(null);
   });
 
   it('analyzeTab with stored content produces aggregated result with correct structure', async () => {
@@ -128,7 +181,7 @@ describe('background analysis orchestration', () => {
     expect(result.analyzedAt).toBeGreaterThan(0);
   });
 
-  it('analyzeTab sends correct number of analyzeChunk messages (one per chunk)', async () => {
+  it('analyzeTab checks cache before running inference', async () => {
     const { analyzeTab, handlePageContentExtracted } = await import(
       '@/entrypoints/background'
     );
@@ -137,11 +190,46 @@ describe('background analysis orchestration', () => {
 
     await analyzeTab(42);
 
-    const chunkCalls = mockSendMessage.mock.calls.filter(
+    expect(mockHashContent).toHaveBeenCalled();
+    expect(mockGetCachedResult).toHaveBeenCalledWith('https://example.com/tos', 'abc123');
+  });
+
+  it('analyzeTab stores result in cache after successful analysis', async () => {
+    const { analyzeTab, handlePageContentExtracted } = await import(
+      '@/entrypoints/background'
+    );
+    const content = makeTestContent();
+    handlePageContentExtracted(content, 42);
+
+    await analyzeTab(42);
+
+    expect(mockSetCachedResult).toHaveBeenCalledWith(
+      'https://example.com/tos',
+      'abc123',
+      expect.objectContaining({ documentTitle: 'Test Terms of Service' }),
+    );
+  });
+
+  it('analyzeTab uses backend abstraction instead of direct messaging', async () => {
+    const { analyzeTab, handlePageContentExtracted } = await import(
+      '@/entrypoints/background'
+    );
+    const content = makeTestContent();
+    handlePageContentExtracted(content, 42);
+
+    await analyzeTab(42);
+
+    // Should have called createBackend
+    expect(mockCreateBackend).toHaveBeenCalled();
+    // Should NOT have called sendMessage with 'initModel' or 'analyzeChunk'
+    const initModelCalls = mockSendMessage.mock.calls.filter(
+      (c: unknown[]) => c[0] === 'initModel',
+    );
+    const analyzeChunkCalls = mockSendMessage.mock.calls.filter(
       (c: unknown[]) => c[0] === 'analyzeChunk',
     );
-    // Two small sections should fit in one chunk
-    expect(chunkCalls.length).toBeGreaterThanOrEqual(1);
+    expect(initModelCalls.length).toBe(0);
+    expect(analyzeChunkCalls.length).toBe(0);
   });
 
   it('analyzeTab sends analysisProgress messages with incrementing chunksComplete', async () => {

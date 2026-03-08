@@ -22,6 +22,26 @@ vi.mock('@/utils/offscreen', () => ({
   ensureOffscreenDocument: vi.fn().mockResolvedValue(undefined),
 }));
 
+vi.mock('@/utils/cache', () => ({
+  getCachedResult: vi.fn().mockResolvedValue(null),
+  setCachedResult: vi.fn().mockResolvedValue(undefined),
+  hashContent: vi.fn().mockReturnValue('test-hash'),
+}));
+
+vi.mock('@/utils/llm-backend', () => ({
+  createBackend: vi.fn().mockResolvedValue({
+    name: 'wllama',
+    init: vi.fn().mockResolvedValue(undefined),
+    analyzeChunk: vi.fn().mockResolvedValue({ issues: [] }),
+    dispose: vi.fn().mockResolvedValue(undefined),
+  }),
+}));
+
+vi.mock('@/utils/capability-detector', () => ({
+  detectCapabilities: vi.fn().mockResolvedValue({ hasWebGpu: false, detectedAt: Date.now() }),
+  recommendBackend: vi.fn().mockReturnValue('wllama'),
+}));
+
 // Import after mocks
 import { runContentScript } from '@/entrypoints/content';
 import { sendMessage } from '@/utils/messaging';
@@ -176,13 +196,14 @@ describe('Content script orchestration', () => {
 });
 
 describe('Background handler - tosDetected', () => {
+  let mockSetBadgeText: ReturnType<typeof vi.fn>;
+  let mockSetBadgeBgColor: ReturnType<typeof vi.fn>;
+
   beforeEach(() => {
-    vi.stubGlobal('chrome', {
-      action: {
-        setBadgeText: vi.fn().mockResolvedValue(undefined),
-        setBadgeBackgroundColor: vi.fn().mockResolvedValue(undefined),
-      },
-    });
+    mockSetBadgeText = vi.fn().mockResolvedValue(undefined);
+    mockSetBadgeBgColor = vi.fn().mockResolvedValue(undefined);
+    browser.action.setBadgeText = mockSetBadgeText;
+    browser.action.setBadgeBackgroundColor = mockSetBadgeBgColor;
   });
 
   it('sets badge text and color with tab-specific tabId', async () => {
@@ -196,8 +217,8 @@ describe('Background handler - tosDetected', () => {
       42,
     );
 
-    expect(chrome.action.setBadgeText).toHaveBeenCalledWith({ text: '!', tabId: 42 });
-    expect(chrome.action.setBadgeBackgroundColor).toHaveBeenCalledWith({ color: '#e53e3e', tabId: 42 });
+    expect(mockSetBadgeText).toHaveBeenCalledWith({ text: '!', tabId: 42 });
+    expect(mockSetBadgeBgColor).toHaveBeenCalledWith({ color: '#e53e3e', tabId: 42 });
   });
 
   it('does nothing if tabId is undefined', async () => {
@@ -211,7 +232,7 @@ describe('Background handler - tosDetected', () => {
       undefined,
     );
 
-    expect(chrome.action.setBadgeText).not.toHaveBeenCalled();
+    expect(mockSetBadgeText).not.toHaveBeenCalled();
   });
 });
 

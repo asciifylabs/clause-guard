@@ -40,10 +40,10 @@ describe('WllamaBackend', () => {
       expect(Wllama).toHaveBeenCalledWith(
         expect.objectContaining({
           'single-thread/wllama.wasm': expect.stringContaining(
-            'wllama/single-thread/wllama.wasm'
+            'wasm/single-thread/wllama.wasm'
           ),
           'multi-thread/wllama.wasm': expect.stringContaining(
-            'wllama/multi-thread/wllama.wasm'
+            'wasm/multi-thread/wllama.wasm'
           ),
         })
       );

@@ -25,13 +25,13 @@ vi.mock('@/utils/tooltip', () => ({
   hideTooltip: vi.fn(),
 }));
 
-// Provide chrome.runtime.onMessage for content script listeners
-const chromeListeners: Array<(message: any, sender: any, sendResponse: any) => void> = [];
+// Provide browser.runtime.onMessage for content script listeners
+const browserListeners: Array<(message: any, sender: any, sendResponse: any) => void> = [];
 
-vi.stubGlobal('chrome', {
+vi.stubGlobal('browser', {
   runtime: {
     onMessage: {
-      addListener: vi.fn((fn: any) => chromeListeners.push(fn)),
+      addListener: vi.fn((fn: any) => browserListeners.push(fn)),
       removeListener: vi.fn(),
     },
   },
@@ -56,7 +56,7 @@ const mockIssues = [
 
 describe('Content highlight wiring', () => {
   beforeEach(() => {
-    chromeListeners.length = 0;
+    browserListeners.length = 0;
     vi.clearAllMocks();
     _resetState();
 
@@ -77,10 +77,10 @@ describe('Content highlight wiring', () => {
 
   it('calls findAndHighlight when receiving cg:highlightResults with issues', () => {
     setupHighlightListeners();
-    expect(chromeListeners.length).toBeGreaterThan(0);
+    expect(browserListeners.length).toBeGreaterThan(0);
 
     // Simulate message
-    const listener = chromeListeners[0];
+    const listener = browserListeners[0];
     listener(
       { type: 'cg:highlightResults', data: { issues: mockIssues } },
       {},
@@ -96,7 +96,7 @@ describe('Content highlight wiring', () => {
 
   it('does NOT re-highlight if highlights already applied', () => {
     setupHighlightListeners();
-    const listener = chromeListeners[0];
+    const listener = browserListeners[0];
 
     // First call
     listener(
@@ -125,7 +125,7 @@ describe('Content highlight wiring', () => {
     document.body.appendChild(mark);
 
     setupHighlightListeners();
-    const listener = chromeListeners[0];
+    const listener = browserListeners[0];
 
     listener(
       { type: 'cg:scrollToHighlight', data: { issueIndex: 0 } },
@@ -148,7 +148,7 @@ describe('Content highlight wiring', () => {
 
   it('scrollToHighlight does nothing gracefully if mark not found', () => {
     setupHighlightListeners();
-    const listener = chromeListeners[0];
+    const listener = browserListeners[0];
 
     // Should not throw
     expect(() => {
