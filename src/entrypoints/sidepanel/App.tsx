@@ -6,6 +6,7 @@ import { EmptyState } from './components/EmptyState';
 import { ProgressStages } from './components/ProgressStages';
 import { GradeBadge } from './components/GradeBadge';
 import { IssueList } from './components/IssueList';
+import { BackendIndicator } from './components/BackendIndicator';
 
 type PanelState =
   | { status: 'idle' }
@@ -95,11 +96,14 @@ export default function App() {
 
   if (state.status === 'progress') {
     return (
-      <ProgressStages
-        phase={state.phase}
-        chunksComplete={state.chunksComplete}
-        chunksTotal={state.chunksTotal}
-      />
+      <>
+        <ProgressStages
+          phase={state.phase}
+          chunksComplete={state.chunksComplete}
+          chunksTotal={state.chunksTotal}
+        />
+        <BackendIndicator />
+      </>
     );
   }
 
@@ -120,6 +124,7 @@ export default function App() {
     <div className="results-container">
       <h1 className="document-title">{result.documentTitle}</h1>
       <GradeBadge grade={grade} />
+      <BackendIndicator />
       <p className="summary-text">{result.summary}</p>
       <IssueList issues={result.issues} />
     </div>
