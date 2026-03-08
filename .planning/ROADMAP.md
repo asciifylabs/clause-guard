@@ -61,12 +61,12 @@ Plans:
   3. Analysis output identifies data collection risks, rights/IP concerns, unusual legal clauses, and vague language -- each with a source quote from the original text
   4. Output is validated against a Zod schema producing structured JSON with categories, severity, and source references
   5. Model download shows progress and is cached in IndexedDB for subsequent uses
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — Analysis types/Zod schemas, document chunker, prompt template, and result aggregator
+- [ ] 03-02-PLAN.md — WebLLM engine wrapper, messaging protocol extension, and offscreen handlers
+- [ ] 03-03-PLAN.md — Background analysis orchestration and end-to-end pipeline wiring
 
 ### Phase 4: Side Panel UI
 **Goal**: User can view a clear summary of analysis results with a letter grade and categorized issues
@@ -124,7 +124,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Extension Foundation | 2/2 | Complete | 2026-03-08 |
 | 2. Text Extraction Pipeline | 2/2 | Complete   | 2026-03-08 |
-| 3. LLM Engine and Analysis | 0/? | Not started | - |
+| 3. LLM Engine and Analysis | 0/3 | Not started | - |
 | 4. Side Panel UI | 0/? | Not started | - |
 | 5. Inline Highlighting | 0/? | Not started | - |
 | 6. Cross-Browser, Fallbacks, and Polish | 0/? | Not started | - |
