@@ -1,14 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-
-function App() {
-  return (
-    <div>
-      <h1>Clause Guard</h1>
-      <p>Loading...</p>
-    </div>
-  );
-}
+import App from './App';
+import './style.css';
 
 ReactDOM.createRoot(document.getElementById('app')!).render(
   <React.StrictMode>
