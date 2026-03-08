@@ -2,6 +2,7 @@ import { sendMessage } from '@/utils/messaging';
 import { detectToSPage } from '@/utils/detection';
 import { extractContent } from '@/utils/extractor';
 import { expandCollapsedSections } from '@/utils/multi-page';
+import { setupHighlightListeners } from '@/utils/content-highlight';
 import type { DetectionResult } from '@/types/extraction';
 
 /**
@@ -38,6 +39,7 @@ export default defineContentScript({
   runAt: 'document_idle',
 
   async main() {
+    setupHighlightListeners();
     await runContentScript(window.location.href, document);
   },
 });

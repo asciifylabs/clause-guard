@@ -1,6 +1,6 @@
 import { defineExtensionMessaging } from '@webext-core/messaging';
 import type { DetectionNotification, ExtractedContent } from '@/types/extraction';
-import type { ChunkAnalysisResult, AnalysisResult } from '@/types/analysis';
+import type { ChunkAnalysisResult, AnalysisResult, Issue } from '@/types/analysis';
 
 /**
  * Protocol map defines all typed messages for inter-context communication.
@@ -29,6 +29,10 @@ interface ProtocolMap {
   }): void;
   analysisComplete(data: { tabId: number; result: AnalysisResult }): void;
   getAnalysisResult(data: { tabId: number }): AnalysisResult | null;
+
+  // Phase 5: inline highlighting messages
+  scrollToHighlight(data: { issueIndex: number }): void;
+  highlightResults(data: { issues: Issue[] }): void;
 }
 
 export const { sendMessage, onMessage } =
