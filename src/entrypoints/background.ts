@@ -119,6 +119,16 @@ export async function analyzeTab(tabId: number): Promise<AnalysisResult> {
     // Side panel may not be listening yet
   }
 
+  // Send highlight results directly to the content script tab
+  try {
+    chrome.tabs.sendMessage(tabId, {
+      type: 'cg:highlightResults',
+      data: { issues: result.issues },
+    });
+  } catch {
+    // Content script may not be ready
+  }
+
   return result;
 }
 
@@ -160,5 +170,16 @@ export default defineBackground(() => {
   // Handle analysis result queries from side panel
   onMessage('getAnalysisResult', ({ data }) => {
     return getAnalysisResult(data.tabId) ?? null;
+  });
+
+  // Relay scrollToHighlight from side panel to the active tab's content script
+  onMessage('scrollToHighlight', async ({ data }) => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id) {
+      chrome.tabs.sendMessage(tab.id, {
+        type: 'cg:scrollToHighlight',
+        data: { issueIndex: data.issueIndex },
+      });
+    }
   });
 });

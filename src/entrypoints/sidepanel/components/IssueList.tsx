@@ -17,6 +17,10 @@ const CATEGORY_ORDER: IssueCategory[] = [
 export function IssueList({ issues }: IssueListProps) {
   const grouped = groupIssuesByCategory(issues);
 
+  // Build a map from issue object reference to its global index in the original array
+  const issueIndexMap = new Map<Issue, number>();
+  issues.forEach((issue, idx) => issueIndexMap.set(issue, idx));
+
   // Default all categories to expanded
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
@@ -47,7 +51,11 @@ export function IssueList({ issues }: IssueListProps) {
             {!isCollapsed && (
               <div className="category-issues">
                 {catIssues.map((issue, i) => (
-                  <IssueCard key={i} issue={issue} />
+                  <IssueCard
+                    key={i}
+                    issue={issue}
+                    issueIndex={issueIndexMap.get(issue) ?? i}
+                  />
                 ))}
               </div>
             )}

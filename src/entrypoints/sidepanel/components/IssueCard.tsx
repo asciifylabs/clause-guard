@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Issue } from '@/types/analysis';
+import { sendMessage } from '@/utils/messaging';
 
 const SEVERITY_COLORS: Record<string, string> = {
   critical: '#ef4444',
@@ -11,11 +12,27 @@ const SEVERITY_COLORS: Record<string, string> = {
 
 interface IssueCardProps {
   issue: Issue;
+  issueIndex: number;
 }
 
-export function IssueCard({ issue }: IssueCardProps) {
+export function IssueCard({ issue, issueIndex }: IssueCardProps) {
+  const handleClick = () => {
+    sendMessage('scrollToHighlight', { issueIndex }).catch(() => {
+      // Background may not be ready
+    });
+  };
+
   return (
-    <div className="issue-card">
+    <div
+      className="issue-card"
+      onClick={handleClick}
+      style={{ cursor: 'pointer' }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') handleClick();
+      }}
+    >
       <div className="issue-card-header">
         <span className="issue-title">{issue.title}</span>
         <span
