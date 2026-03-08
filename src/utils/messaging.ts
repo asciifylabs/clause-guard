@@ -1,5 +1,6 @@
 import { defineExtensionMessaging } from '@webext-core/messaging';
 import type { DetectionNotification, ExtractedContent } from '@/types/extraction';
+import type { ChunkAnalysisResult, AnalysisResult } from '@/types/analysis';
 
 /**
  * Protocol map defines all typed messages for inter-context communication.
@@ -13,7 +14,20 @@ interface ProtocolMap {
   tosDetected(data: DetectionNotification): void;
   pageContentExtracted(data: ExtractedContent): void;
 
-  // Phase 3 will add: analyzeDocument, getAnalysisProgress, etc.
+  // Phase 3: LLM analysis messages
+  analyzeChunk(data: {
+    chunkText: string;
+    chunkIndex: number;
+    totalChunks: number;
+  }): ChunkAnalysisResult;
+  initModel(data: void): { ready: boolean };
+  modelDownloadProgress(data: { progress: number; text: string }): void;
+  analysisProgress(data: {
+    phase: string;
+    chunksComplete: number;
+    chunksTotal: number;
+  }): void;
+  analysisComplete(data: { tabId: number; result: AnalysisResult }): void;
 }
 
 export const { sendMessage, onMessage } =
