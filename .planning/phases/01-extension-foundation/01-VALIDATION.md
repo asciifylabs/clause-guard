@@ -1,13 +1,14 @@
 ---
 phase: 1
 slug: extension-foundation
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: active
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-08
+updated: 2026-03-08
 ---
 
-# Phase 1 — Validation Strategy
+# Phase 1 -- Validation Strategy
 
 > Per-phase validation contract for feedback sampling during execution.
 
@@ -18,39 +19,43 @@ created: 2026-03-08
 | Property | Value |
 |----------|-------|
 | **Framework** | vitest |
-| **Config file** | vitest.config.ts (Wave 0 installs) |
-| **Quick run command** | `pnpm test` |
-| **Full suite command** | `pnpm test -- --run` |
+| **Config file** | vitest.config.ts (created in Plan 01, Task 1) |
+| **Quick run command** | `npm test` |
+| **Full suite command** | `npm test` |
 | **Estimated runtime** | ~5 seconds |
 
 ---
 
 ## Sampling Rate
 
-- **After every task commit:** Run `pnpm test`
-- **After every plan wave:** Run `pnpm test -- --run`
-- **Before `/gsd:verify-work`:** Full suite must be green
+- **After every task commit:** Run `npm test`
+- **After every plan wave:** Run `npm test && npx wxt build`
+- **Before `/gsd:verify-work`:** Full suite must be green + build succeeds
 - **Max feedback latency:** 5 seconds
 
 ---
 
 ## Per-Task Verification Map
 
-| Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
-|---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| TBD | 01 | 1 | DET-02 | manual | Load in Chrome, click toolbar | N/A | ⬜ pending |
-| TBD | 01 | 1 | PLT-01 | manual | Load in Chrome, verify install | N/A | ⬜ pending |
+| Task ID | Plan | Wave | Requirement | Test Type | Automated Command | Status |
+|---------|------|------|-------------|-----------|-------------------|--------|
+| 01-01-T1 | 01 | 1 | PLT-01 | smoke | `npm test && npx wxt build` | pending |
+| 01-01-T2 | 01 | 1 | DET-02 | unit | `npm test` | pending |
+| 01-01-T3 | 01 | 1 | PLT-01 | smoke | `npm test && npx wxt build` | pending |
+| 01-02-T1 | 02 | 2 | PLT-01 | smoke | `npx wxt build && cat .output/chrome-mv3/manifest.json` | pending |
+| 01-02-T2 | 02 | 2 | DET-02, PLT-01 | manual | Load in Chrome, click toolbar, verify side panel | pending |
 
-*Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+*Status: pending / green / red / flaky*
 
 ---
 
 ## Wave 0 Requirements
 
-- [ ] `vitest` + `@testing-library/react` — install test framework
-- [ ] `tests/setup.ts` — shared test setup
+- [x] `vitest` -- installed as dev dependency in Plan 01, Task 1
+- [x] `vitest.config.ts` -- created with WxtVitest plugin in Plan 01, Task 1
+- [x] Test files -- created in Plan 01, Task 2 (messaging, offscreen, background)
 
-*If none: "Existing infrastructure covers all phase requirements."*
+*All Wave 0 dependencies are addressed by Plan 01, Task 1.*
 
 ---
 
@@ -63,17 +68,17 @@ created: 2026-03-08
 | Service worker manages offscreen doc | PLT-01 | Chrome-only API | Open devtools > service worker, verify offscreen doc creation |
 | activeTab permission only | PLT-01 | Manifest review | Inspect manifest.json, confirm only activeTab permission |
 
-*All Phase 1 behaviors require manual browser verification — this is expected for an extension scaffold phase.*
+*All Phase 1 manual behaviors are covered by Plan 02, Task 2 (checkpoint:human-verify).*
 
 ---
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 5s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 5s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** ready
