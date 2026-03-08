@@ -17,16 +17,16 @@ Requirements for initial release. Each maps to roadmap phases.
 ### LLM Engine
 
 - [ ] **LLM-01**: Extension runs in-browser LLM inference via WebLLM + Phi-3.5-mini
-- [ ] **LLM-02**: Extension chunks long documents into processable sections for analysis
+- [x] **LLM-02**: Extension chunks long documents into processable sections for analysis
 - [ ] **LLM-03**: Extension provides optional cloud API fallback for users without WebGPU
 - [ ] **LLM-04**: Extension provides WASM fallback (Wllama) for browsers without WebGPU
 
 ### Issue Detection
 
-- [ ] **ISS-01**: Extension flags data collection risks (broad harvesting, third-party sharing, data selling)
-- [ ] **ISS-02**: Extension flags rights users give up (content licensing, IP transfers, liability waivers)
-- [ ] **ISS-03**: Extension flags unusual clauses (arbitration, class action waivers, auto-renewal traps)
-- [ ] **ISS-04**: Extension flags vague/ambiguous language interpretable against users
+- [x] **ISS-01**: Extension flags data collection risks (broad harvesting, third-party sharing, data selling)
+- [x] **ISS-02**: Extension flags rights users give up (content licensing, IP transfers, liability waivers)
+- [x] **ISS-03**: Extension flags unusual clauses (arbitration, class action waivers, auto-renewal traps)
+- [x] **ISS-04**: Extension flags vague/ambiguous language interpretable against users
 
 ### Results Display
 
@@ -74,13 +74,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DET-03 | Phase 2 | Complete |
 | DET-04 | Phase 2 | Complete |
 | LLM-01 | Phase 3 | Pending |
-| LLM-02 | Phase 3 | Pending |
+| LLM-02 | Phase 3 | Complete |
 | LLM-03 | Phase 6 | Pending |
 | LLM-04 | Phase 6 | Pending |
-| ISS-01 | Phase 3 | Pending |
-| ISS-02 | Phase 3 | Pending |
-| ISS-03 | Phase 3 | Pending |
-| ISS-04 | Phase 3 | Pending |
+| ISS-01 | Phase 3 | Complete |
+| ISS-02 | Phase 3 | Complete |
+| ISS-03 | Phase 3 | Complete |
+| ISS-04 | Phase 3 | Complete |
 | RES-01 | Phase 4 | Pending |
 | RES-02 | Phase 4 | Pending |
 | RES-03 | Phase 5 | Pending |

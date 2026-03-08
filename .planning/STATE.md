@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Phase 3 context gathered
-last_updated: "2026-03-08T09:33:51.181Z"
-last_activity: 2026-03-08 -- Completed plan 02-02 (Content wiring, background handlers, multi-page support)
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-08T09:53:31.881Z"
+last_activity: 2026-03-08 -- Completed plan 03-01 (Analysis contracts, chunker, prompt, aggregator)
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 75
+  total_plans: 7
+  completed_plans: 5
+  percent: 71
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-08)
 
 **Core value:** Users can instantly see what's risky or unusual in any Terms of Service -- without their data ever leaving the browser by default.
-**Current focus:** Phase 2: Text Extraction Pipeline
+**Current focus:** Phase 3: LLM Engine and Analysis
 
 ## Current Position
 
-Phase: 2 of 6 (Text Extraction Pipeline)
-Plan: 2 of 2 in current phase
-Status: Phase Complete
-Last activity: 2026-03-08 -- Completed plan 02-02 (Content wiring, background handlers, multi-page support)
+Phase: 3 of 6 (LLM Engine and Analysis)
+Plan: 1 of 3 in current phase
+Status: Plan Complete
+Last activity: 2026-03-08 -- Completed plan 03-01 (Analysis contracts, chunker, prompt, aggregator)
 
-Progress: [████████░░] 75%
+Progress: [███████░░░] 71%
 
 ## Performance Metrics
 
@@ -53,6 +53,8 @@ Progress: [████████░░] 75%
 | Phase 01 P02 | 1min | 2 tasks | 0 files |
 | Phase 02 P01 | 4min | 2 tasks | 7 files |
 | Phase 02 P02 | 4min | 2 tasks | 5 files |
+| Phase 03 P01 | 2min | 2 tasks | 6 files |
+| Phase 03 P01 | 2min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -73,6 +75,10 @@ Recent decisions affecting current work:
 - [02-02]: Exported runContentScript separately from defineContentScript for unit testability
 - [02-02]: Exported background handlers (handleTosDetected, handlePageContentExtracted) for testability and Phase 3 reuse
 - [02-02]: Used dummy document in integration tests to avoid esbuild/jsdom TextEncoder incompatibility
+- [Phase 03-01]: No chunk overlap -- simpler design, avoids duplicate detection complexity
+- [Phase 03-01]: 12000 char (~3000 token) chunk limit, leaving room for system prompt + output in 4096 context
+- [Phase 03-01]: z.toJSONSchema() derives JSON schema from Zod for single source of truth between validation and LLM
+- [Phase 03-01]: Deduplication by category + first 80 chars of sourceQuote lowercase, keeping highest severity
 
 ### Pending Todos
 
@@ -86,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-08T09:33:51.180Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-llm-engine-and-analysis/03-CONTEXT.md
+Last session: 2026-03-08T09:53:29.064Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: None
