@@ -30,7 +30,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Results Display
 
-- [ ] **RES-01**: Extension shows side panel summary with categorized issues
+- [x] **RES-01**: Extension shows side panel summary with categorized issues
 - [x] **RES-02**: Extension displays A-F letter grade risk score
 - [ ] **RES-03**: Extension highlights problematic clauses inline on the actual page
 - [ ] **RES-04**: User can click panel item to navigate to highlighted clause on page
@@ -81,7 +81,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ISS-02 | Phase 3 | Complete |
 | ISS-03 | Phase 3 | Complete |
 | ISS-04 | Phase 3 | Complete |
-| RES-01 | Phase 4 | Pending |
+| RES-01 | Phase 4 | Complete |
 | RES-02 | Phase 4 | Complete |
 | RES-03 | Phase 5 | Pending |
 | RES-04 | Phase 5 | Pending |
