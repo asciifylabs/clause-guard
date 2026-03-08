@@ -108,12 +108,12 @@ Plans:
   3. User can opt in to a cloud API fallback and provide an API key for enhanced analysis
   4. Previously analyzed ToS pages load cached results instantly without re-running inference
   5. Extension detects hardware capabilities at first use and guides the user to the best available inference path
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: TBD
-- [ ] 06-02: TBD
-- [ ] 06-03: TBD
+- [ ] 06-01-PLAN.md — LLM backend interface, capability detector, cache utility, and dependency install
+- [ ] 06-02-PLAN.md — WebLLM, Wllama, and Cloud API backend implementations
+- [ ] 06-03-PLAN.md — WXT cross-browser config, Firefox compatibility, background refactor with caching
 
 ## Progress
 
@@ -127,4 +127,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. LLM Engine and Analysis | 3/3 | Complete   | 2026-03-08 |
 | 4. Side Panel UI | 2/2 | Complete   | 2026-03-08 |
 | 5. Inline Highlighting | 1/2 | In Progress|  |
-| 6. Cross-Browser, Fallbacks, and Polish | 0/? | Not started | - |
+| 6. Cross-Browser, Fallbacks, and Polish | 0/3 | Not started | - |
