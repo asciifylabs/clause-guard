@@ -19,7 +19,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **LLM-01**: Extension runs in-browser LLM inference via WebLLM + Phi-3.5-mini
 - [x] **LLM-02**: Extension chunks long documents into processable sections for analysis
 - [ ] **LLM-03**: Extension provides optional cloud API fallback for users without WebGPU
-- [ ] **LLM-04**: Extension provides WASM fallback (Wllama) for browsers without WebGPU
+- [x] **LLM-04**: Extension provides WASM fallback (Wllama) for browsers without WebGPU
 
 ### Issue Detection
 
@@ -38,8 +38,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Platform
 
 - [x] **PLT-01**: Extension works on Chrome and Chromium-based browsers
-- [ ] **PLT-02**: Extension works on Firefox
-- [ ] **PLT-03**: Extension caches analysis results to avoid re-analyzing same ToS
+- [x] **PLT-02**: Extension works on Firefox
+- [x] **PLT-03**: Extension caches analysis results to avoid re-analyzing same ToS
 
 ## v2 Requirements
 
@@ -76,7 +76,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | LLM-01 | Phase 3 | Complete |
 | LLM-02 | Phase 3 | Complete |
 | LLM-03 | Phase 6 | Pending |
-| LLM-04 | Phase 6 | Pending |
+| LLM-04 | Phase 6 | Complete |
 | ISS-01 | Phase 3 | Complete |
 | ISS-02 | Phase 3 | Complete |
 | ISS-03 | Phase 3 | Complete |
@@ -86,8 +86,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RES-03 | Phase 5 | Complete |
 | RES-04 | Phase 5 | Complete |
 | PLT-01 | Phase 1 | Complete |
-| PLT-02 | Phase 6 | Pending |
-| PLT-03 | Phase 6 | Pending |
+| PLT-02 | Phase 6 | Complete |
+| PLT-03 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total
