@@ -126,5 +126,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Text Extraction Pipeline | 2/2 | Complete   | 2026-03-08 |
 | 3. LLM Engine and Analysis | 3/3 | Complete   | 2026-03-08 |
 | 4. Side Panel UI | 2/2 | Complete   | 2026-03-08 |
-| 5. Inline Highlighting | 0/2 | Not started | - |
+| 5. Inline Highlighting | 1/2 | In Progress|  |
 | 6. Cross-Browser, Fallbacks, and Polish | 0/? | Not started | - |
