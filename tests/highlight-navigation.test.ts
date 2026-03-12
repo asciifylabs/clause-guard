@@ -1,13 +1,13 @@
-/**
- * @vitest-environment jsdom
- */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { JSDOM } from 'jsdom';
+import { fakeBrowser } from 'wxt/testing';
 
 /**
- * Tests for highlight navigation wiring:
- * - Content script highlight injection on analysisComplete
- * - Duplicate prevention
- * - scrollToHighlight with flash animation
+ * Tests for highlight navigation wiring.
+ *
+ * Uses JSDOM directly (not as vitest environment) to avoid esbuild
+ * TextEncoder invariant violation when @webext-core/messaging is
+ * transitively imported.
  */
 
 // Mock highlighter module
@@ -24,18 +24,6 @@ vi.mock('@/utils/tooltip', () => ({
   showTooltip: vi.fn(),
   hideTooltip: vi.fn(),
 }));
-
-// Provide browser.runtime.onMessage for content script listeners
-const browserListeners: Array<(message: any, sender: any, sendResponse: any) => void> = [];
-
-vi.stubGlobal('browser', {
-  runtime: {
-    onMessage: {
-      addListener: vi.fn((fn: any) => browserListeners.push(fn)),
-      removeListener: vi.fn(),
-    },
-  },
-});
 
 import { findAndHighlight } from '@/utils/highlighter';
 import { createTooltipHost } from '@/utils/tooltip';
@@ -54,33 +42,38 @@ const mockIssues = [
   },
 ];
 
+// Capture listeners registered via the real browser global (from WXT fakeBrowser)
+let capturedListeners: Array<(message: any, sender: any, sendResponse: any) => void> = [];
+
 describe('Content highlight wiring', () => {
+  let dom: JSDOM;
+
   beforeEach(() => {
-    browserListeners.length = 0;
+    capturedListeners = [];
     vi.clearAllMocks();
     _resetState();
 
-    // Set up a basic DOM
-    document.body.innerHTML = '<p>Some terms of service text</p>';
+    // Set up a minimal DOM
+    dom = new JSDOM('<!DOCTYPE html><html><head></head><body><p>Some terms of service text</p></body></html>');
+    vi.stubGlobal('document', dom.window.document);
 
-    // Stub readyState
     Object.defineProperty(document, 'readyState', {
       value: 'complete',
       writable: true,
       configurable: true,
     });
-  });
 
-  afterEach(() => {
-    document.body.innerHTML = '';
+    // Spy on the WXT-provided browser.runtime.onMessage.addListener
+    vi.spyOn(fakeBrowser.runtime.onMessage, 'addListener').mockImplementation(
+      (fn: any) => { capturedListeners.push(fn); },
+    );
   });
 
   it('calls findAndHighlight when receiving cg:highlightResults with issues', () => {
     setupHighlightListeners();
-    expect(browserListeners.length).toBeGreaterThan(0);
+    expect(capturedListeners.length).toBeGreaterThan(0);
 
-    // Simulate message
-    const listener = browserListeners[0];
+    const listener = capturedListeners[0];
     listener(
       { type: 'cg:highlightResults', data: { issues: mockIssues } },
       {},
@@ -96,7 +89,7 @@ describe('Content highlight wiring', () => {
 
   it('does NOT re-highlight if highlights already applied', () => {
     setupHighlightListeners();
-    const listener = browserListeners[0];
+    const listener = capturedListeners[0];
 
     // First call
     listener(
@@ -125,7 +118,7 @@ describe('Content highlight wiring', () => {
     document.body.appendChild(mark);
 
     setupHighlightListeners();
-    const listener = browserListeners[0];
+    const listener = capturedListeners[0];
 
     listener(
       { type: 'cg:scrollToHighlight', data: { issueIndex: 0 } },
@@ -148,7 +141,7 @@ describe('Content highlight wiring', () => {
 
   it('scrollToHighlight does nothing gracefully if mark not found', () => {
     setupHighlightListeners();
-    const listener = browserListeners[0];
+    const listener = capturedListeners[0];
 
     // Should not throw
     expect(() => {

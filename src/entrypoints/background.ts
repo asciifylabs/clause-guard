@@ -239,9 +239,14 @@ export default defineBackground(() => {
     await handleTosDetected(data, sender.tab?.id);
   });
 
-  // Handle extracted content -- store for Phase 3 analysis
+  // Handle extracted content -- store and auto-analyze
   onMessage('pageContentExtracted', ({ data, sender }) => {
     handlePageContentExtracted(data, sender.tab?.id);
+    if (sender.tab?.id) {
+      analyzeTab(sender.tab.id).catch((err) =>
+        console.error('[ClauseGuard] Analysis failed:', err),
+      );
+    }
   });
 
   // Handle analysis result queries from side panel
